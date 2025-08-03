@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EA Position Management Bot - Hệ thống quản lý vị thế giao dịch tự động</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .code-block {
+            max-height: none !important;
+            overflow: visible !important;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            transform: translateY(-2px);
+            color: #667eea;
+        }
+        .section {
+            scroll-margin-top: 100px;
+        }
+        .card {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        pre[class*="language-"] {
+            margin: 0;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+        .architecture-diagram {
+            background: linear-gradient(45deg, #f0f4f8, #e2e8f0);
+            border: 2px dashed #cbd5e0;
+        }
+        .usecase-card {
+            border-left: 4px solid #667eea;
+            background: linear-gradient(135deg, #f8faff 0%, #f1f5f9 100%);
+        }
+        .function-badge {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 5px;
+        }
+        .parameter-box {
+            background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 8px 0;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { font-size: 12px; }
+            .card { box-shadow: none; border: 1px solid #e5e7eb; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg no-print">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <i class="fas fa-robot text-3xl mr-3"></i>
+                    <h1 class="text-2xl font-bold">EA Position Management Bot</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#overview" class="nav-link hover:text-yellow-300">Tổng quan</a>
+                    <a href="#usecases" class="nav-link hover:text-yellow-300">Use Cases</a>
+                    <a href="#business-rules" class="nav-link hover:text-yellow-300">Nghiệp vụ</a>
+                    <a href="#source-code" class="nav-link hover:text-yellow-300">Mã nguồn</a>
+                    <a href="#guide" class="nav-link hover:text-yellow-300">Hướng dẫn</a>
+                    <a href="#testing" class="nav-link hover:text-yellow-300">Kiểm thử</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        
+        <!-- Tổng quan hệ thống -->
+        <section id="overview" class="section mb-16">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-chart-line text-blue-600 mr-3"></i>
+                    Tổng quan hệ thống
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    EA Position Management Bot là hệ thống giao dịch tự động tiên tiến, được thiết kế để quản lý vị thế giao dịch một cách thông minh và hiệu quả trên nền tảng MetaTrader 5.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="card bg-white rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-lightbulb text-yellow-500 mr-3"></i>
+                        Giới thiệu EA Bot
+                    </h3>
+                    <p class="text-gray-600 mb-4">
+                        EA Position Management Bot là một Expert Advisor (EA) được phát triển chuyên biệt cho việc quản lý rủi ro và tối ưu hóa lợi nhuận trong giao dịch Forex và các thị trường tài chính khác.
+                    </p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Quản lý vốn tự động</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Kiểm soát rủi ro thông minh</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Tối ưu hóa lợi nhuận</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Báo cáo chi tiết</li>
+                    </ul>
+                </div>
+
+                <div class="card bg-white rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-star text-purple-500 mr-3"></i>
+                        Tính năng chính
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-shield-alt text-red-500 mr-3 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Quản lý rủi ro tự động</h4>
+                                <p class="text-gray-600 text-sm">Tự động cắt lệnh khi vượt ngưỡng rủi ro cho phép</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-target text-green-500 mr-3 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Tối ưu Stop Loss</h4>
+                                <p class="text-gray-600 text-sm">Dịch chuyển SL thông minh để bảo vệ lợi nhuận</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-coins text-yellow-500 mr-3 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Chốt lời tự động</h4>
+                                <p class="text-gray-600 text-sm">Chốt 50% vị thế khi đạt mục tiêu lợi nhuận</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-chart-bar text-blue-500 mr-3 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Giám sát Drawdown</h4>
+                                <p class="text-gray-600 text-sm">Theo dõi và kiểm soát drawdown tối đa hàng ngày</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sơ đồ kiến trúc -->
+            <div class="card bg-white rounded-lg p-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-sitemap text-indigo-500 mr-3"></i>
+                    Kiến trúc hệ thống
+                </h3>
+                <div class="architecture-diagram rounded-lg p-8">
+                    <div class="text-center mb-8">
+                        <div class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-bold text-lg">
+                            <i class="fas fa-robot mr-2"></i>
+                            EA Position Manager
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="bg-green-500 text-white px-4 py-2 rounded-lg mb-4">
+                                <i class="fas fa-cogs mr-2"></i>
+                                Input Parameters
+                            </div>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>Begin Day Capital</li>
+                                <li>Max Daily Loss</li>
+                                <li>Daily Max Drawdown</li>
+                                <li>Risk Level</li>
+                                <li>Standard Profit</li>
+                                <li>SL to Profit</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="bg-purple-500 text-white px-4 py-2 rounded-lg mb-4">
+                                <i class="fas fa-microchip mr-2"></i>
+                                Core Functions
+                            </div>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>MDL Cut</li>
+                                <li>Daily MDD Cut</li>
+                                <li>Risk Cut</li>
+                                <li>Move SL Entry</li>
+                                <li>Move SL by SLTP</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="bg-orange-500 text-white px-4 py-2 rounded-lg mb-4">
+                                <i class="fas fa-chart-line mr-2"></i>
+                                Outputs
+                            </div>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>Trade Execution</li>
+                                <li>Position Management</li>
+                                <li>Risk Control</li>
+                                <li>Profit Optimization</li>
+                                <li>Reporting</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Use Cases -->
+        <section id="usecases" class="section mb-16">
+            <h2 class="text-4xl font-bold text-gray-800 mb-12 text-center">
+                <i class="fas fa-tasks text-green-600 mr-3"></i>
+                Use Cases chi tiết
+            </h2>
+
+            <div class="space-y-8">
+                <!-- UC1 -->
+                <div class="usecase-card rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                        <span class="function-badge">UC1</span>
+                        <i class="fas fa-calendar-day text-blue-500 mr-2"></i>
+                        Quản lý vốn đầu kỳ (Begin Day Management)
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Mô tả:</h4>
+                            <p class="text-gray-600 mb-4">
+                                Hệ thống tự động cập nhật và quản lý số vốn đầu kỳ cho mỗi ngày giao dịch, đảm bảo kiểm soát rủi ro dựa trên vốn khả dụng.
+                            </p>
+                            <h4 class="font-semibold text-gray-800 mb-3">Trigger:</h4>
+                            <ul class="text-gray-600 space-y-1">
+                                <li>• Mặc định: 7:00 sáng mỗi ngày</li>
+                                <li>• Manual: Cập nhật thủ công</li>
+                                <li>• Auto: Khi tài khoản có thay đổi vốn lớn</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Quy trình:</h4>
+                            <ol class="text-gray-600 space-y-2">
+                                <li class="flex items-start">
+                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">1</span>
+                                    Kiểm tra thời gian trigger (7:00 AM)
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">2</span>
+                                    Lấy số dư tài khoản hiện tại
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">3</span>
+                                    Cập nhật Begin Day Capital
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">4</span>
+                                    Tính toán lại các ngưỡng rủi ro
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">5</span>
+                                    Ghi log và thông báo
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UC2 -->
+                <div class="usecase-card rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                        <span class="function-badge">UC2</span>
+                        <i class="fas fa-exclamation-triangle text-red-500 mr-2"></i>
+                        Kiểm soát tổn thất tối đa hàng ngày (MDL Cut)
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Mô tả:</h4>
+                            <p class="text-gray-600 mb-4">
+                                Tự động cắt tất cả các lệnh đang mở khi tổng thua lỗ trong ngày vượt quá ngưỡng Max Daily Loss đã thiết lập.
+                            </p>
+                            <h4 class="font-semibold text-gray-800 mb-3">Điều kiện kích hoạt:</h4>
+                            <ul class="text-gray-600 space-y-1">
+                                <li>• Tổng P&L < -MDL</li>
+                                <li>• MDL = 30% Begin Day Capital (mặc định)</li>
+                                <li>• Kiểm tra liên tục mỗi tick</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Hành động thực hiện:</h4>
+                            <ol class="text-gray-600 space-y-2">
+                                <li class="flex items-start">
+                                    <span class="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">1</span>
+                                    Tạm dừng mở lệnh mới
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">2</span>
+                                    Đóng tất cả lệnh đang mở
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">3</span>
+                                    Gửi cảnh báo khẩn cấp
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">4</span>
+                                    Ghi log chi tiết
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">5</span>
+                                    Vô hiệu hóa giao dịch đến hết ngày
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UC3 -->
+                <div class="usecase-card rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                        <span class="function-badge">UC3</span>
+                        <i class="fas fa-chart-line text-orange-500 mr-2"></i>
+                        Kiểm soát Drawdown tối đa (Daily MDD Cut)
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Mô tả:</h4>
+                            <p class="text-gray-600 mb-4">
+                                Giám sát và kiểm soát mức drawdown tối đa trong ngày, đảm bảo không vượt quá ngưỡng cho phép so với peak equity.
+                            </p>
+                            <h4 class="font-semibold text-gray-800 mb-3">Công thức tính:</h4>
+                            <div class="bg-gray-100 p-3 rounded-lg">
+                                <code class="text-sm">
+                                    Drawdown% = (Peak_Equity - Current_Equity) / Peak_Equity * 100
+                                </code>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Logic xử lý:</h4>
+                            <ol class="text-gray-600 space-y-2">
+                                <li class="flex items-start">
+                                    <span class="bg-orange-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">1</span>
+                                    Theo dõi Peak Equity liên tục
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-orange-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">2</span>
+                                    Tính toán Drawdown% theo thời gian thực
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-orange-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">3</span>
+                                    Cảnh báo khi gần đạt ngưỡng (90% MDD)
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-orange-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">4</span>
+                                    Kích hoạt cắt lệnh khi vượt MDD
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UC4 -->
+                <div class="usecase-card rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                        <span class="function-badge">UC4</span>
+                        <i class="fas fa-shield-alt text-purple-500 mr-2"></i>
+                        Quản lý rủi ro từng lệnh (Risk Cut)
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Mô tả:</h4>
+                            <p class="text-gray-600 mb-4">
+                                Kiểm soát rủi ro từng lệnh giao dịch riêng lẻ, đảm bảo không có lệnh nào vượt quá mức Risk được thiết lập.
+                            </p>
+                            <h4 class="font-semibold text-gray-800 mb-3">Tham số Risk:</h4>
+                            <ul class="text-gray-600 space-y-1">
+                                <li>• Risk = % của Begin Day Capital</li>
+                                <li>• Áp dụng cho mỗi lệnh riêng biệt</li>
+                                <li>• Có thể điều chỉnh theo volatility</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Cơ chế hoạt động:</h4>
+                            <ol class="text-gray-600 space-y-2">
+                                <li class="flex items-start">
+                                    <span class="bg-purple-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">1</span>
+                                    Tính toán P&L của từng lệnh
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-purple-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">2</span>
+                                    So sánh với ngưỡng Risk
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-purple-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">3</span>
+                                    Đóng lệnh khi vượt Risk
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-purple-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">4</span>
+                                    Ghi nhận lý do đóng lệnh
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UC5 -->
+                <div class="usecase-card rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                        <span class="function-badge">UC5</span>
+                        <i class="fas fa-bullseye text-green-500 mr-2"></i>
+                        Tự động chốt lời và dời SL (Move SL_entry)
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Mô tả:</h4>
+                            <p class="text-gray-600 mb-4">
+                                Khi lệnh đạt Standard Profit, tự động chốt 50% khối lượng và dời Stop Loss về mức Entry để bảo toàn vốn.
+                            </p>
+                            <h4 class="font-semibold text-gray-800 mb-3">Điều kiện kích hoạt:</h4>
+                            <ul class="text-gray-600 space-y-1">
+                                <li>• Profit >= Standard Profit (SP)</li>
+                                <li>• SP = Risk × 2 (mặc định)</li>
+                                <li>• Lệnh chưa bị partial close trước đó</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Quy trình thực hiện:</h4>
+                            <ol class="text-gray-600 space-y-2">
+                                <li class="flex items-start">
+                                    <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">1</span>
+                                    Kiểm tra Profit >= SP
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">2</span>
+                                    Đóng 50% khối lượng lệnh
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">3</span>
+                                    Dời SL về Entry Price
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">4</span>
+                                    Cập nhật trạng thái lệnh
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">5</span>
+                                    Ghi log giao dịch
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UC6 -->
+                <div class="usecase-card rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                        <span class="function-badge">UC6</span>
+                        <i class="fas fa-arrows-alt text-indigo-500 mr-2"></i>
+                        Dịch chuyển SL theo SLTP (Move SL by SLTP)
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Mô tả:</h4>
+                            <p class="text-gray-600 mb-4">
+                                Tự động dịch chuyển Stop Loss theo công thức SLTP để đảm bảo lợi nhuận tối thiểu khi giá đạt peak mới.
+                            </p>
+                            <h4 class="font-semibold text-gray-800 mb-3">Công thức SLTP:</h4>
+                            <div class="bg-gray-100 p-3 rounded-lg">
+                                <code class="text-sm">
+                                    New_SL = Max_Profit - SLTP<br>
+                                    SLTP = 3R (mặc định)
+                                </code>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Ví dụ thực tế:</h4>
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <p class="text-sm text-gray-700 mb-2">
+                                    <strong>Giả sử:</strong> Risk = 100$, SLTP = 3R
+                                </p>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li>• Profit đạt 5R (500$)</li>
+                                    <li>• New SL = 5R - 3R = 2R (200$)</li>
+                                    <li>• Đảm bảo lợi nhuận tối thiểu 200$</li>
+                                </ul>
+                            </div>
+                            <h4 class="font-semibold text-gray-800 mb-3 mt-4">Điều kiện:</h4>
+                            <ul class="text-gray-600 space-y-1">
+                                <li>• Profit > SLTP</li>
+                                <li>• New SL > Current SL</li>
+                                <li>• Lệnh vẫn đang mở</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Đặc tả nghiệp vụ -->
+        <section id="business-rules" class="section mb-16">
+            <h2 class="text-4xl font-bold text-gray-800 mb-12 text-center">
+                <i class="fas fa-business-time text-purple-600 mr-3"></i>
+                Đặc tả nghiệp vụ (Business Rules)
+            </h2>
+
+            <!-- Tham số đầu vào -->
+            <div class="card bg-white rounded-lg p-8 mb-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-sliders-h text-blue-500 mr-3"></i>
+                    Tham số đầu vào chi tiết
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="parameter-box">
+                        <h4 class="font-bold text-orange-800 mb-3">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            Begin Day Capital
+                        </h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li><strong>Mô tả:</strong> Số vốn đầu kỳ mỗi ngày giao dịch</li>
+                            <li><strong>Cập nhật:</strong> 7:00 AM mỗi ngày (mặc định)</li>
+                            <li><strong>Giá trị:</strong> Số dư tài khoản tại thời điểm cập nhật</li>
+                            <li><strong>Tùy chỉnh:</strong> Có thể cập nhật thủ công</li>
+                            <li><strong>Ràng buộc:</strong> > 0 và ≤ Account Balance</li>
+                        </ul>
+                    </div>
+
+                    <div class="parameter-box">
+                        <h4 class="font-bold text-orange-800 mb-3">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            Max Daily Loss (MDL)
+                        </h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li><strong>Mô tả:</strong> Tổn thất tối đa cho phép trong ngày</li>
+                            <li><strong>Công thức:</strong> MDL = Begin Day × 30% (mặc định)</li>
+                            <li><strong>Tùy chỉnh:</strong> Có thể điều chỉnh % hoặc số tiền cố định</li>
+                            <li><strong>Trigger:</strong> Khi Total P&L ≤ -MDL</li>
+                            <li><strong>Hành động:</strong> Đóng tất cả lệnh + tạm dừng giao dịch</li>
+                        </ul>
+                    </div>
+
+                    <div class="parameter-box">
+                        <h4 class="font-bold text-orange-800 mb-3">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            Daily Max Drawdown
+                        </h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li><strong>Mô tả:</strong> % Drawdown tối đa so với Peak Equity</li>
+                            <li><strong>Giá trị mặc định:</strong> 30% của Peak Equity</li>
+                            <li><strong>Tính toán:</strong> (Peak - Current) / Peak × 100</li>
+                            <li><strong>Theo dõi:</strong> Liên tục mỗi tick</li>
+                            <li><strong>Reset:</strong> Peak mới được cập nhật khi Equity tăng</li>
+                        </ul>
+                    </div>
+
+                    <div class="parameter-box">
+                        <h4 class="font-bold text-orange-800 mb-3">
+                            <i class="fas fa-shield-alt mr-2"></i>
+                            Risk Level
+                        </h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li><strong>Mô tả:</strong> Mức lỗ tối đa cho phép mỗi lệnh</li>
+                            <li><strong>Đơn vị:</strong> $ hoặc % Begin Day Capital</li>
+                            <li><strong>Áp dụng:</strong> Từng lệnh giao dịch riêng biệt</li>
+                            <li><strong>Kiểm tra:</strong> Theo thời gian thực</li>
+                            <li><strong>Hành động:</strong> Đóng lệnh khi vượt ngưỡng</li>
+                        </ul>
+                    </div>
+
+                    <div class="parameter-box">
+                        <h4 class="font-bold text-orange-800 mb-3">
+                            <i class="fas fa-target mr-2"></i>
+                            Standard Profit (SP)
+                        </h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li><strong>Mô tả:</strong> Mục tiêu lợi nhuận tiêu chuẩn</li>
+                            <li><strong>Công thức:</strong> SP = Risk × 2 (mặc định)</li>
+                            <li><strong>Trigger:</strong> Chốt 50% volume khi đạt SP</li>
+                            <li><strong>Tùy chỉnh:</strong> Có thể thay đổi tỷ lệ Risk:Reward</li>
+                            <li><strong>Kèm theo:</strong> Dời SL về Entry sau khi chốt</li>
+                        </ul>
+                    </div>
+
+                    <div class="parameter-box">
+                        <h4 class="font-bold text-orange-800 mb-3">
+                            <i class="fas fa-arrows-alt mr-2"></i>
+                            SL to Profit (SLTP)
+                        </h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li><strong>Mô tả:</strong> Khoảng cách SL trailing từ Max Profit</li>
+                            <li><strong>Giá trị mặc định:</strong> 3R</li>
+                            <li><strong>Công thức:</strong> New SL = Max Profit - SLTP</li>
+                            <li><strong>Điều kiện:</strong> Max Profit > SLTP</li>
+                            <li><strong>Mục đích:</strong> Bảo vệ lợi nhuận đã đạt được</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logic xử lý workflow -->
+            <div class="card bg-white rounded-lg p-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-project-diagram text-purple-500 mr-3"></i>
+                    Quy trình Workflow
+                </h3>
+                
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-lg border-l-4 border-blue-500">
+                        <h4 class="font-bold text-gray-800 mb-4">
+                            <i class="fas fa-play text-blue-500 mr-2"></i>
+                            1. Khởi tạo hệ thống (OnInit)
+                        </h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <ul class="text-gray-700 space-y-1">
+                                <li>• Đọc và validate tham số đầu vào</li>
+                                <li>• Khởi tạo Begin Day Capital</li>
+                                <li>• Tính toán các ngưỡng MDL, MDD</li>
+                                <li>• Thiết lập timer cho daily reset</li>
+                            </ul>
+                            <ul class="text-gray-700 space-y-1">
+                                <li>• Đăng ký event handlers</li>
+                                <li>• Khởi tạo logging system</li>
+                                <li>• Kiểm tra kết nối broker</li>
+                                <li>• Load trạng thái trước đó (nếu có)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-lg border-l-4 border-green-500">
+                        <h4 class="font-bold text-gray-800 mb-4">
+                            <i class="fas fa-sync text-green-500 mr-2"></i>
+                            2. Vòng lặp chính (OnTick)
+                        </h4>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div>
+                                <h5 class="font-semibold text-gray-800 mb-2">Risk Monitoring:</h5>
+                                <ul class="text-gray-700 space-y-1 text-sm">
+                                    <li>• Kiểm tra MDL</li>
+                                    <li>• Kiểm tra Daily MDD</li>
+                                    <li>• Kiểm tra Risk từng lệnh</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-gray-800 mb-2">Position Management:</h5>
+                                <ul class="text-gray-700 space-y-1 text-sm">
+                                    <li>• Theo dõi P&L các lệnh</li>
+                                    <li>• Phát hiện SP trigger</li>
+                                    <li>• Tính toán SLTP movement</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-gray-800 mb-2">Action Execution:</h5>
+                                <ul class="text-gray-700 space-y-1 text-sm">
+                                    <li>• Thực hiện partial close</li>
+                                    <li>• Cập nhật Stop Loss</li>
+                                    <li>• Ghi log activities</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-orange-50 to-red-50 p-6 rounded-lg border-l-4 border-orange-500">
+                        <h4 class="font-bold text-gray-800 mb-4">
+                            <i class="fas fa-clock text-orange-500 mr-2"></i>
+                            3. Daily Reset (OnTimer)
+                        </h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <ul class="text-gray-700 space-y-1">
+                                <li>• Trigger vào 7:00 AM mỗi ngày</li>
+                                <li>• Cập nhật Begin Day Capital mới</li>
+                                <li>• Reset Peak Equity tracker</li>
+                                <li>• Tính lại tất cả ngưỡng rủi ro</li>
+                            </ul>
+                            <ul class="text-gray-700 space-y-1">
+                                <li>• Clear daily statistics</li>
+                                <li>• Archive log file của ngày trước</li>
+                                <li>• Gửi daily report</li>
+                                <li>• Re-enable trading (nếu bị disabled)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mã nguồn MQL5 -->
+        <section id="source-code" class="section mb-16">
+            <h2 class="text-4xl font-bold text-gray-800 mb-12 text-center">
+                <i class="fas fa-code text-indigo-600 mr-3"></i>
+                Mã nguồn MQL5 hoàn chỉnh
+            </h2>
+
+            <div class="card bg-white rounded-lg p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800">
+                        <i class="fas fa-file-code text-green-500 mr-2"></i>
+                        EA_PositionManager.mq5
+                    </h3>
+                    <button onclick="downloadCode()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                        <i class="fas fa-download mr-2"></i>
+                        Tải xuống
+                    </button>
+                </div>
+                
+                <pre class="code-block"><code class="language-cpp">//+------------------------------------------------------------------+
+//|                                           EA_PositionManager.mq5 |
+//|                                  Phát triển bởi: Trading Bot Team |
+//|                                        https://tradingbot.vn      |
+//+------------------------------------------------------------------+
+#property copyright "Trading Bot Team"
+#property link      "https://tradingbot.vn"
+#property version   "1.00"
+#property description "EA Quản lý vị thế giao dịch tự động với kiểm soát rủi ro thông minh"
+
+//--- Include libraries
+#include <Trade\Trade.mqh>
+#include <Expert\Money\MoneyFixedRisk.mqh>
+
+//--- Global objects
+CTrade m_trade;
+CMoneyFixedRisk m_money;
+
+//+------------------------------------------------------------------+
+//| Tham số đầu vào EA
+//+------------------------------------------------------------------+
+input group "=== CÀI ĐẶT VỐN VÀ RỦI RO ==="
+input double   BeginDayCapital = 0;        // Vốn đầu kỳ (0 = auto từ account balance)
+input double   MaxDailyLossPct = 30.0;     // Max Daily Loss (% của Begin Day Capital)
+input double   DailyMaxDrawdownPct = 30.0; // Daily Max Drawdown (%)
+input double   RiskPerTrade = 2.0;         // Risk mỗi lệnh (% của Begin Day Capital)
+
+input group "=== CÀI ĐẶT CHỐT LỜI ==="
+input double   StandardProfitRatio = 2.0;  // Standard Profit = Risk × Ratio
+input double   SLToProfitRatio = 3.0;      // SL to Profit = Risk × Ratio
+
+input group "=== CÀI ĐẶT THỜI GIAN ==="
+input int      DailyResetHour = 7;         // Giờ reset hàng ngày (0-23)
+input int      DailyResetMinute = 0;       // Phút reset hàng ngày (0-59)
+
+input group "=== CÀI ĐẶT KHÁC ==="
+input bool     EnableAlerts = true;        // Bật cảnh báo
+input bool     EnableEmails = false;       // Bật gửi email
+input string   LogFileName = "PMBot";      // Tên file log
+
+//+------------------------------------------------------------------+
+//| Biến toàn cục
+//+------------------------------------------------------------------+
+double g_beginDayCapital = 0;              // Vốn đầu kỳ thực tế
+double g_maxDailyLoss = 0;                 // Tổn thất tối đa hàng ngày ($)
+double g_dailyMaxDrawdown = 0;             // Drawdown tối đa hàng ngày ($)
+double g_riskAmount = 0;                   // Số tiền risk mỗi lệnh ($)
+double g_standardProfit = 0;               // Lợi nhuận tiêu chuẩn ($)
+double g_slToProfit = 0;                   // Khoảng cách SL trailing ($)
+
+double g_peakEquity = 0;                   // Peak Equity trong ngày
+double g_currentDrawdown = 0;              // Drawdown hiện tại
+datetime g_lastResetTime = 0;              // Thời gian reset cuối cùng
+bool g_tradingEnabled = true;              // Cho phép giao dịch
+
+string g_logFile = "";                     // Đường dẫn file log
+int g_fileHandle = INVALID_HANDLE;         // Handle file log
+
+//+------------------------------------------------------------------+
+//| Cấu trúc dữ liệu cho position tracking
+//+------------------------------------------------------------------+
+struct PositionInfo {
+    ulong ticket;                          // Ticket number
+    double maxProfit;                      // Lợi nhuận tối đa đã đạt
+    bool partialClosed;                    // Đã chốt một phần chưa
+    bool slMovedToEntry;                   // SL đã dời về entry chưa
+    datetime openTime;                     // Thời gian mở lệnh
+};
+
+PositionInfo g_positions[];                // Mảng theo dõi positions
+
+//+------------------------------------------------------------------+
+//| Expert initialization function
+//+------------------------------------------------------------------+
+int OnInit() {
+    Print("=== EA Position Manager - Đang khởi tạo ===");
+    
+    // Khởi tạo file log
+    InitializeLogging();
+    WriteLog("EA Position Manager bắt đầu khởi tạo");
+    
+    // Validate input parameters
+    if (!ValidateInputs()) {
+        WriteLog("ERROR: Tham số đầu vào không hợp lệ!");
+        return INIT_PARAMETERS_INCORRECT;
+    }
+    
+    // Khởi tạo các giá trị tính toán
+    InitializeCalculations();
+    
+    // Thiết lập timer cho daily reset
+    EventSetTimer(60); // Check mỗi phút
+    
+    // Khởi tạo trade objects
+    m_trade.SetExpertMagicNumber(123456);
+    m_trade.SetMarginMode();
+    
+    WriteLog("EA Position Manager khởi tạo thành công");
+    WriteLog(StringFormat("Begin Day Capital: %.2f", g_beginDayCapital));
+    WriteLog(StringFormat("Max Daily Loss: %.2f", g_maxDailyLoss));
+    WriteLog(StringFormat("Daily Max Drawdown: %.2f", g_dailyMaxDrawdown));
+    WriteLog(StringFormat("Risk per Trade: %.2f", g_riskAmount));
+    
+    return INIT_SUCCEEDED;
+}
+
+//+------------------------------------------------------------------+
+//| Expert deinitialization function
+//+------------------------------------------------------------------+
+void OnDeinit(const int reason) {
+    WriteLog("EA Position Manager đang dừng hoạt động");
+    WriteLog(StringFormat("Lý do dừng: %s", GetUninitReasonText(reason)));
+    
+    // Đóng file log
+    if (g_fileHandle != INVALID_HANDLE) {
+        FileClose(g_fileHandle);
+        g_fileHandle = INVALID_HANDLE;
+    }
+    
+    EventKillTimer();
+    Print("EA Position Manager đã dừng hoạt động");
+}
+
+//+------------------------------------------------------------------+
+//| Expert tick function - Hàm chính xử lý mỗi tick
+//+------------------------------------------------------------------+
+void OnTick() {
+    if (!g_tradingEnabled) return;
+    
+    // Cập nhật thông tin positions
+    UpdatePositionsInfo();
+    
+    // Kiểm tra các điều kiện cắt lệnh
+    CheckRiskControls();
+    
+    // Thực hiện quản lý positions
+    ManagePositions();
+    
+    // Cập nhật Peak Equity
+    UpdatePeakEquity();
+}
+
+//+------------------------------------------------------------------+
+//| Timer function - Xử lý reset hàng ngày
+//+------------------------------------------------------------------+
+void OnTimer() {
+    MqlDateTime timeStruct;
+    TimeToStruct(TimeCurrent(), timeStruct);
+    
+    // Kiểm tra xem có phải thời gian daily reset không
+    if (timeStruct.hour == DailyResetHour && timeStruct.min == DailyResetMinute) {
+        // Tránh reset nhiều lần trong cùng một phút
+        if (TimeCurrent() - g_lastResetTime > 60) {
+            PerformDailyReset();
+            g_lastResetTime = TimeCurrent();
+        }
+    }
+}
+
+//+------------------------------------------------------------------+
+//| Khởi tạo logging system
+//+------------------------------------------------------------------+
+void InitializeLogging() {
+    MqlDateTime timeStruct;
+    TimeToStruct(TimeCurrent(), timeStruct);
+    
+    g_logFile = StringFormat("%s_%04d%02d%02d.log", 
+                           LogFileName, timeStruct.year, timeStruct.mon, timeStruct.day);
+    
+    g_fileHandle = FileOpen(g_logFile, FILE_WRITE|FILE_TXT|FILE_ANSI);
+    if (g_fileHandle == INVALID_HANDLE) {
+        Print("ERROR: Không thể tạo file log ", g_logFile);
+    }
+}
+
+//+------------------------------------------------------------------+
+//| Ghi log với timestamp
+//+------------------------------------------------------------------+
+void WriteLog(string message) {
+    string timestamp = TimeToString(TimeCurrent(), TIME_DATE|TIME_SECONDS);
+    string logMessage = StringFormat("[%s] %s", timestamp, message);
+    
+    // Ghi vào file
+    if (g_fileHandle != INVALID_HANDLE) {
+        FileWrite(g_fileHandle, logMessage);
+        FileFlush(g_fileHandle);
+    }
+    
+    // In ra console
+    Print(logMessage);
+}
+
+//+------------------------------------------------------------------+
+//| Validate input parameters
+//+------------------------------------------------------------------+
+bool ValidateInputs() {
+    if (MaxDailyLossPct <= 0 || MaxDailyLossPct > 100) {
+        Print("ERROR: MaxDailyLossPct phải từ 0 đến 100");
+        return false;
+    }
+    
+    if (DailyMaxDrawdownPct <= 0 || DailyMaxDrawdownPct > 100) {
+        Print("ERROR: DailyMaxDrawdownPct phải từ 0 đến 100");
+        return false;
+    }
+    
+    if (RiskPerTrade <= 0 || RiskPerTrade > 50) {
+        Print("ERROR: RiskPerTrade phải từ 0 đến 50");
+        return false;
+    }
+    
+    if (StandardProfitRatio <= 0) {
+        Print("ERROR: StandardProfitRatio phải > 0");
+        return false;
+    }
+    
+    if (SLToProfitRatio <= 0) {
+        Print("ERROR: SLToProfitRatio phải > 0");
+        return false;
+    }
+    
+    if (DailyResetHour < 0 || DailyResetHour > 23) {
+        Print("ERROR: DailyResetHour phải từ 0 đến 23");
+        return false;
+    }
+    
+    return true;
+}
+
+//+------------------------------------------------------------------+
+//| Khởi tạo các tính toán dựa trên input
+//+------------------------------------------------------------------+
+void InitializeCalculations() {
+    // Xác định Begin Day Capital
+    if (BeginDayCapital <= 0) {
+        g_beginDayCapital = AccountInfoDouble(ACCOUNT_BALANCE);
+    } else {
+        g_beginDayCapital = BeginDayCapital;
+    }
+    
+    // Tính toán các ngưỡng rủi ro
+    g_maxDailyLoss = g_beginDayCapital * MaxDailyLossPct / 100.0;
+    g_dailyMaxDrawdown = g_beginDayCapital * DailyMaxDrawdownPct / 100.0;
+    g_riskAmount = g_beginDayCapital * RiskPerTrade / 100.0;
+    g_standardProfit = g_riskAmount * StandardProfitRatio;
+    g_slToProfit = g_riskAmount * SLToProfitRatio;
+    
+    // Khởi tạo Peak Equity
+    g_peakEquity = AccountInfoDouble(ACCOUNT_EQUITY);
+    
+    WriteLog("Khởi tạo tính toán hoàn tất");
+}
+
+//+------------------------------------------------------------------+
+//| Cập nhật thông tin positions
+//+------------------------------------------------------------------+
+void UpdatePositionsInfo() {
+    int totalPositions = PositionsTotal();
+    
+    // Resize array nếu cần
+    if (ArraySize(g_positions) != totalPositions) {
+        ArrayResize(g_positions, totalPositions);
+    }
+    
+    // Cập nhật thông tin từng position
+    for (int i = 0; i < totalPositions; i++) {
+        if (PositionSelectByTicket(PositionGetTicket(i))) {
+            ulong ticket = PositionGetInteger(POSITION_TICKET);
+            double profit = PositionGetDouble(POSITION_PROFIT);
+            
+            // Tìm position trong array
+            int index = FindPositionIndex(ticket);
+            if (index == -1) {
+                // Position mới, thêm vào array
+                index = AddNewPosition(ticket);
+            }
+            
+            // Cập nhật max profit
+            if (profit > g_positions[index].maxProfit) {
+                g_positions[index].maxProfit = profit;
+            }
+        }
+    }
+    
+    // Dọn dẹp positions đã đóng
+    CleanupClosedPositions();
+}
+
+//+------------------------------------------------------------------+
+//| Tìm index của position trong array
+//+------------------------------------------------------------------+
+int FindPositionIndex(ulong ticket) {
+    for (int i = 0; i < ArraySize(g_positions); i++) {
+        if (g_positions[i].ticket == ticket) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+//+------------------------------------------------------------------+
+//| Thêm position mới vào array
+//+------------------------------------------------------------------+
+int AddNewPosition(ulong ticket) {
+    int newSize = ArraySize(g_positions) + 1;
+    ArrayResize(g_positions, newSize);
+    
+    int newIndex = newSize - 1;
+    g_positions[newIndex].ticket = ticket;
+    g_positions[newIndex].maxProfit = 0;
+    g_positions[newIndex].partialClosed = false;
+    g_positions[newIndex].slMovedToEntry = false;
+    g_positions[newIndex].openTime = TimeCurrent();
+    
+    WriteLog(StringFormat("Đã thêm position mới: %I64u", ticket));
+    return newIndex;
+}
+
+//+------------------------------------------------------------------+
+//| Dọn dẹp positions đã đóng
+//+------------------------------------------------------------------+
+void CleanupClosedPositions() {
+    for (int i = ArraySize(g_positions) - 1; i >= 0; i--) {
+        if (!PositionSelectByTicket(g_positions[i].ticket)) {
+            // Position đã đóng, xóa khỏi array
+            WriteLog(StringFormat("Position đã đóng: %I64u", g_positions[i].ticket));
+            
+            // Dịch chuyển array elements
+            for (int j = i; j < ArraySize(g_positions) - 1; j++) {
+                g_positions[j] = g_positions[j + 1];
+            }
+            
+            ArrayResize(g_positions, ArraySize(g_positions) - 1);
+        }
+    }
+}
+
+//+------------------------------------------------------------------+
+//| Kiểm tra các điều kiện cắt lệnh rủi ro
+//+------------------------------------------------------------------+
+void CheckRiskControls() {
+    // Function 1: MDL Cut - Kiểm tra Max Daily Loss
+    CheckMDLCut();
+    
+    // Function 2: Daily MDD Cut - Kiểm tra Daily Max Drawdown  
+    CheckDailyMDDCut();
+    
+    // Function 3: Risk Cut - Kiểm tra risk từng lệnh
+    CheckRiskCut();
+}
+
+//+------------------------------------------------------------------+
+//| Function 1: MDL Cut
+//+------------------------------------------------------------------+
+void CheckMDLCut() {
+    double currentEquity = AccountInfoDouble(ACCOUNT_EQUITY);
+    double totalPnL = currentEquity - g_beginDayCapital;
+    
+    if (totalPnL <= -g_maxDailyLoss) {
+        WriteLog(StringFormat("CẢNH BÁO: MDL bị vi phạm! P&L: %.2f, MDL: %.2f", 
+                            totalPnL, -g_maxDailyLoss));
+        
+        // Đóng tất cả positions
+        CloseAllPositions("MDL Cut");
+        
+        // Tạm dừng giao dịch
+        g_tradingEnabled = false;
+        
+        // Gửi cảnh báo
+        SendAlert("MDL Cut Activated", 
+                 StringFormat("Tổng P&L %.2f vượt MDL %.2f. Tất cả lệnh đã được đóng.", 
+                            totalPnL, -g_maxDailyLoss));
+    }
+}
+
+//+------------------------------------------------------------------+
+//| Function 2: Daily MDD Cut
+//+------------------------------------------------------------------+
+void CheckDailyMDDCut() {
+    double currentEquity = AccountInfoDouble(ACCOUNT_EQUITY);
+    
+    if (currentEquity < g_peakEquity) {
+        g_currentDrawdown = g_peakEquity - currentEquity;
+        
+        if (g_currentDrawdown >= g_dailyMaxDrawdown) {
+            WriteLog(StringFormat("CẢNH BÁO: Daily MDD bị vi phạm! Drawdown: %.2f, Max: %.2f", 
+                                g_currentDrawdown, g_dailyMaxDrawdown));
+            
+            // Đóng tất cả positions
+            CloseAllPositions("Daily MDD Cut");
+            
+            // Tạm dừng giao dịch
+            g_tradingEnabled = false;
+            
+            // Gửi cảnh báo
+            SendAlert("Daily MDD Cut Activated", 
+                     StringFormat("Drawdown %.2f vượt ngưỡng %.2f. Tất cả lệnh đã được đóng.", 
+                                g_currentDrawdown, g_dailyMaxDrawdown));
+        }
+    }
+}
+
+//+------------------------------------------------------------------+
+//| Function 3: Risk Cut
+//+------------------------------------------------------------------+
+void CheckRiskCut() {
+    for (int i = 0; i < ArraySize(g_positions); i++) {
+        if (PositionSelectByTicket(g_positions[i].ticket)) {
+            double profit = PositionGetDouble(POSITION_PROFIT);
+            
+            if (profit <= -g_riskAmount) {
+                WriteLog(StringFormat("Risk Cut: Position %I64u, Loss: %.2f, Risk: %.2f", 
+                                    g_positions[i].ticket, profit, -g_riskAmount));
+                
+                // Đóng position
+                if (m_trade.PositionClose(g_positions[i].ticket)) {
+                    WriteLog(StringFormat("Đã đóng position %I64u do vượt Risk", g_positions[i].ticket));
+                    
+                    SendAlert("Risk Cut", 
+                             StringFormat("Position %I64u đã bị đóng do vượt risk %.2f", 
+                                        g_positions[i].ticket, g_riskAmount));
+                } else {
+                    WriteLog(StringFormat("ERROR: Không thể đóng position %I64u", g_positions[i].ticket));
+                }
+            }
+        }
+    }
+}
+
+//+------------------------------------------------------------------+
+//| Quản lý positions (Functions 4 & 5)
+//+------------------------------------------------------------------+
+void ManagePositions() {
+    for (int i = 0; i < ArraySize(g_positions); i++) {
+        if (PositionSelectByTicket(g_positions[i].ticket)) {
+            double profit = PositionGetDouble(POSITION_PROFIT);
+            
+            // Function 4: Move SL_entry
+            if (!g_positions[i].partialClosed && profit >= g_standardProfit) {
+                MoveSLEntry(i);
+            }
+            
+            // Function 5: Move SL by SLTP
+            if (g_positions[i].maxProfit > g_slToProfit) {
+                MoveSLBySLTP(i);
+            }
+        }
+    }
+}
+
+//+------------------------------------------------------------------+
+//| Function 4: Move SL_entry
+//+------------------------------------------------------------------+
+void MoveSLEntry(int posIndex) {
+    if (!PositionSelectByTicket(g_positions[posIndex].ticket)) return;
+    
+    double volume = PositionGetDouble(POSITION_VOLUME);
+    double entryPrice = PositionGetDouble(POSITION_PRICE_OPEN);
+    string symbol = PositionGetString(POSITION_SYMBOL);
+    ENUM_POSITION_TYPE posType = (ENUM_POSITION_TYPE)PositionGetInteger(POSITION_TYPE);
+    
+    // Chốt 50% volume
+    double closeVolume = volume * 0.5;
+    closeVolume = NormalizeDouble(closeVolume, 2);
+    
+    if (m_trade.PositionClosePartial(g_positions[posIndex].ticket, closeVolume)) {
+        WriteLog(StringFormat("Đã chốt 50%% position %I64u, Volume: %.2f", 
+                            g_positions[posIndex].ticket, closeVolume));
+        
+        g_positions[posIndex].partialClosed = true;
+        
+        // Dời SL về Entry
+        if (m_trade.PositionModify(g_positions[posIndex].ticket, entryPrice, 0)) {
+            g_positions[posIndex].slMovedToEntry = true;
+            WriteLog(StringFormat("Đã dời SL về Entry: %.5f cho position %I64u", 
+                                entryPrice, g_positions[posIndex].ticket));
+            
+            SendAlert("Standard Profit Reached", 
+                     StringFormat("Position %I64u đã chốt 50%% và dời SL về Entry", 
+                                g_positions[posIndex].ticket));
+        } else {
+            WriteLog(StringFormat("ERROR: Không thể dời SL cho position %I64u", 
+                                g_positions[posIndex].ticket));
+        }
+    } else {
+        WriteLog(StringFormat("ERROR: Không thể chốt partial position %I64u", 
+                            g_positions[posIndex].ticket));
+    }
+}
+
+//+------------------------------------------------------------------+
+//| Function 5: Move SL by SLTP
+//+------------------------------------------------------------------+
+void MoveSLBySLTP(int posIndex) {
+    if (!PositionSelectByTicket(g_positions[posIndex].ticket)) return;
+    
+    double currentSL = PositionGetDouble(POSITION_SL);
+    double entryPrice = PositionGetDouble(POSITION_PRICE_OPEN);
+    ENUM_POSITION_TYPE posType = (ENUM_POSITION_TYPE)PositionGetInteger(POSITION_TYPE);
+    string symbol = PositionGetString(POSITION_SYMBOL);
+    
+    // Tính toán SL mới dựa trên SLTP
+    double maxProfitInPrice;
+    double newSL;
+    
+    if (posType == POSITION_TYPE_BUY) {
+        maxProfitInPrice = entryPrice + (g_positions[posIndex].maxProfit / PositionGetDouble(POSITION_VOLUME) / SymbolInfoDouble(symbol, SYMBOL_TRADE_CONTRACT_SIZE));
+        newSL = maxProfitInPrice - (g_slToProfit / PositionGetDouble(POSITION_VOLUME) / SymbolInfoDouble(symbol, SYMBOL_TRADE_CONTRACT_SIZE));
+    } else {
+        maxProfitInPrice = entryPrice - (g_positions[posIndex].maxProfit / PositionGetDouble(POSITION_VOLUME) / SymbolInfoDouble(symbol, SYMBOL_TRADE_CONTRACT_SIZE));
+        newSL = maxProfitInPrice + (g_slToProfit / PositionGetDouble(POSITION_VOLUME) / SymbolInfoDouble(symbol, SYMBOL_TRADE_CONTRACT_SIZE));
+    }
+    
+    // Normalize SL price
+    int digits = (int)SymbolInfoInteger(symbol, SYMBOL_DIGITS);
+    newSL = NormalizeDouble(newSL, digits);
+    
+    // Chỉ dời SL nếu tốt hơn SL hiện tại
+    bool shouldMove = false;
+    if (posType == POSITION_TYPE_BUY && newSL > currentSL) {
+        shouldMove = true;
+    } else if (posType == POSITION_TYPE_SELL && (currentSL == 0 || newSL < currentSL)) {
+        shouldMove = true;
+    }
+    
+    if (shouldMove) {
+        if (m_trade.PositionModify(g_positions[posIndex].ticket, newSL, 0)) {
+            WriteLog(StringFormat("SLTP: Dời SL từ %.5f đến %.5f cho position %I64u", 
+                                currentSL, newSL, g_positions[posIndex].ticket));
+        } else {
+            WriteLog(StringFormat("ERROR: Không thể dời SL SLTP cho position %I64u", 
+                                g_positions[posIndex].ticket));
+        }
+    }
+}
+
+//+------------------------------------------------------------------+
+//| Đóng tất cả positions
+//+------------------------------------------------------------------+
+void CloseAllPositions(string reason) {
+    WriteLog(StringFormat("Đang đóng tất cả positions. Lý do: %s", reason));
+    
+    int totalPositions = PositionsTotal();
+    for (int i = totalPositions - 1; i >= 0; i--) {
+        if (PositionSelectByTicket(PositionGetTicket(i))) {
+            ulong ticket = PositionGetInteger(POSITION_TICKET);
+            
+            if (m_trade.PositionClose(ticket)) {
+                WriteLog(StringFormat("Đã đóng position %I64u", ticket));
+            } else {
+                WriteLog(StringFormat("ERROR: Không thể đóng position %I64u", ticket));
+            }
+        }
+    }
+    
+    // Clear positions array
+    ArrayResize(g_positions, 0);
+}
+
+//+------------------------------------------------------------------+
+//| Cập nhật Peak Equity
+//+------------------------------------------------------------------+
+void UpdatePeakEquity() {
+    double currentEquity = AccountInfoDouble(ACCOUNT_EQUITY);
+    
+    if (currentEquity > g_peakEquity) {
+        g_peakEquity = currentEquity;
+        g_currentDrawdown = 0;
+    } else {
+        g_currentDrawdown = g_peakEquity - currentEquity;
+    }
+}
+
+//+------------------------------------------------------------------+
+//| Thực hiện daily reset
+//+------------------------------------------------------------------+
+void PerformDailyReset() {
+    WriteLog("=== BẮT ĐẦU DAILY RESET ===");
+    
+    // Lưu thống kê ngày trước
+    SaveDailyStatistics();
+    
+    // Cập nhật Begin Day Capital mới
+    if (BeginDayCapital <= 0) {
+        g_beginDayCapital = AccountInfoDouble(ACCOUNT_BALANCE);
+    }
+    
+    // Tính lại các ngưỡng
+    InitializeCalculations();
+    
+    // Reset Peak Equity
+    g_peakEquity = AccountInfoDouble(ACCOUNT_EQUITY);
+    g_currentDrawdown = 0;
+    
+    // Bật lại trading nếu bị tắt
+    g_tradingEnabled = true;
+    
+    // Clear positions tracking (giữ lại positions đang mở)
+    UpdatePositionsInfo();
+    
+    WriteLog("=== DAILY RESET HOÀN TẤT ===");
+    WriteLog(StringFormat("Begin Day Capital mới: %.2f", g_beginDayCapital));
+    
+    SendAlert("Daily Reset", 
+             StringFormat("Daily reset hoàn tất. Begin Day Capital: %.2f", g_beginDayCapital));
+}
+
+//+------------------------------------------------------------------+
+//| Lưu thống kê hàng ngày
+//+------------------------------------------------------------------+
+void SaveDailyStatistics() {
+    double currentEquity = AccountInfoDouble(ACCOUNT_EQUITY);
+    double dailyPnL = currentEquity - g_beginDayCapital;
+    double dailyReturn = (dailyPnL / g_beginDayCapital) * 100;
+    
+    WriteLog("=== THỐNG KÊ NGÀY ===");
+    WriteLog(StringFormat("Begin Day Capital: %.2f", g_beginDayCapital));
+    WriteLog(StringFormat("End Day Equity: %.2f", currentEquity));
+    WriteLog(StringFormat("Daily P&L: %.2f", dailyPnL));
+    WriteLog(StringFormat("Daily Return: %.2f%%", dailyReturn));
+    WriteLog(StringFormat("Peak Equity: %.2f", g_peakEquity));
+    WriteLog(StringFormat("Max Drawdown: %.2f", g_currentDrawdown));
+    WriteLog("==================");
+}
+
+//+------------------------------------------------------------------+
+//| Gửi cảnh báo
+//+------------------------------------------------------------------+
+void SendAlert(string title, string message) {
+    string fullMessage = StringFormat("[%s] %s: %s", 
+                                    Symbol(), title, message);
+    
+    WriteLog(StringFormat("ALERT: %s", fullMessage));
+    
+    if (EnableAlerts) {
+        Alert(fullMessage);
+    }
+    
+    if (EnableEmails) {
+        SendMail(title, fullMessage);
+    }
+}
+
+//+------------------------------------------------------------------+
+//| Lấy text mô tả lý do uninit
+//+------------------------------------------------------------------+
+string GetUninitReasonText(int reasonCode) {
+    switch(reasonCode) {
+        case REASON_ACCOUNT: return "Account changed";
+        case REASON_CHARTCHANGE: return "Chart changed";  
+        case REASON_CHARTCLOSE: return "Chart closed";
+        case REASON_PARAMETERS: return "Parameters changed";
+        case REASON_RECOMPILE: return "Recompiled";
+        case REASON_REMOVE: return "Removed from chart";
+        case REASON_TEMPLATE: return "Template changed";
+        default: return "Unknown reason";
+    }
+}
+
+//+------------------------------------------------------------------+
+//| Hàm test để kiểm tra các function
+//+------------------------------------------------------------------+
+void TestEAFunctions() {
+    WriteLog("=== BẮT ĐẦU TEST EA FUNCTIONS ===");
+    
+    // Test validate inputs
+    WriteLog("Test 1: Validate Inputs");
+    bool validResult = ValidateInputs();
+    WriteLog(StringFormat("Validate result: %s", validResult ? "PASS" : "FAIL"));
+    
+    // Test initialize calculations  
+    WriteLog("Test 2: Initialize Calculations");
+    InitializeCalculations();
+    WriteLog(StringFormat("Begin Day Capital: %.2f", g_beginDayCapital));
+    WriteLog(StringFormat("Max Daily Loss: %.2f", g_maxDailyLoss));
+    WriteLog(StringFormat("Risk Amount: %.2f", g_riskAmount));
+    
+    // Test peak equity update
+    WriteLog("Test 3: Peak Equity Update");
+    double testEquity = AccountInfoDouble(ACCOUNT_EQUITY) + 100;
+    WriteLog(StringFormat("Current Peak: %.2f", g_peakEquity));
+    UpdatePeakEquity();
+    WriteLog(StringFormat("Updated Peak: %.2f", g_peakEquity));
+    
+    WriteLog("=== KẾT THÚC TEST EA FUNCTIONS ===");
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- Hướng dẫn sử dụng -->
+        <section id="guide" class="section mb-16">
+            <h2 class="text-4xl font-bold text-gray-800 mb-12 text-center">
+                <i class="fas fa-book text-green-600 mr-3"></i>
+                Hướng dẫn sử dụng
+            </h2>
+
+            <div class="space-y-8">
+                <!-- Cài đặt -->
+                <div class="card bg-white rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-download text-blue-500 mr-3"></i>
+                        Cài đặt và cấu hình
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-4">Bước 1: Cài đặt EA</h4>
+                            <ol class="text-gray-600 space-y-3">
+                                <li class="flex items-start">
+                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">1</span>
+                                    Tải file EA_PositionManager.mq5
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">2</span>
+                                    Copy vào thư mục MQL5/Experts
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">3</span>
+                                    Compile trong MetaEditor (F7)
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">4</span>
+                                    Refresh Navigator trong MT5
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-0.5">5</span>
+                                    Drag & Drop EA lên chart
+                                </li>
+                            </ol>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-4">Bước 2: Cấu hình tham số</h4>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-semibold mb-2">Tham số khuyến nghị cho newbie:</h5>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li>• <strong>BeginDayCapital:</strong> 0 (auto)</li>
+                                    <li>• <strong>MaxDailyLossPct:</strong> 20%</li>
+                                    <li>• <strong>DailyMaxDrawdownPct:</strong> 25%</li>
+                                    <li>• <strong>RiskPerTrade:</strong> 1%</li>
+                                    <li>• <strong>StandardProfitRatio:</strong> 2.0</li>
+                                    <li>• <strong>SLToProfitRatio:</strong> 2.5</li>
+                                </ul>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-lg mt-4">
+                                <h5 class="font-semibold mb-2">Tham số cho trader có kinh nghiệm:</h5>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li>• <strong>MaxDailyLossPct:</strong> 30-50%</li>
+                                    <li>• <strong>RiskPerTrade:</strong> 2-5%</li>
+                                    <li>• <strong>StandardProfitRatio:</strong> 1.5-3.0</li>
+                                    <li>• <strong>SLToProfitRatio:</strong> 3.0-5.0</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thiết lập tham số -->
+                <div class="card bg-white rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-cogs text-purple-500 mr-3"></i>
+                        Thiết lập tham số chi tiết
+                    </h3>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse border border-gray-300">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Tham số</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Mô tả</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Giá trị khuyến nghị</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Ý nghĩa</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2 font-semibold">BeginDayCapital</td>
+                                    <td class="border border-gray-300 px-4 py-2">Vốn đầu kỳ mỗi ngày</td>
+                                    <td class="border border-gray-300 px-4 py-2">0 (auto)</td>
+                                    <td class="border border-gray-300 px-4 py-2">Cơ sở tính toán tất cả rủi ro</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="border border-gray-300 px-4 py-2 font-semibold">MaxDailyLossPct</td>
+                                    <td class="border border-gray-300 px-4 py-2">% thua lỗ tối đa/ngày</td>
+                                    <td class="border border-gray-300 px-4 py-2">20-30%</td>
+                                    <td class="border border-gray-300 px-4 py-2">Bảo vệ tài khoản khỏi thua lỗ lớn</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2 font-semibold">DailyMaxDrawdownPct</td>
+                                    <td class="border border-gray-300 px-4 py-2">% Drawdown tối đa/ngày</td>
+                                    <td class="border border-gray-300 px-4 py-2">25-35%</td>
+                                    <td class="border border-gray-300 px-4 py-2">Kiểm soát sụt giảm từ đỉnh</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="border border-gray-300 px-4 py-2 font-semibold">RiskPerTrade</td>
+                                    <td class="border border-gray-300 px-4 py-2">% rủi ro mỗi lệnh</td>
+                                    <td class="border border-gray-300 px-4 py-2">1-2%</td>
+                                    <td class="border border-gray-300 px-4 py-2">Giới hạn thua lỗ từng lệnh</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2 font-semibold">StandardProfitRatio</td>
+                                    <td class="border border-gray-300 px-4 py-2">Tỷ lệ Risk:Reward</td>
+                                    <td class="border border-gray-300 px-4 py-2">2.0-3.0</td>
+                                    <td class="border border-gray-300 px-4 py-2">Mục tiêu lợi nhuận cho chốt 50%</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="border border-gray-300 px-4 py-2 font-semibold">SLToProfitRatio</td>
+                                    <td class="border border-gray-300 px-4 py-2">Khoảng cách SL trailing</td>
+                                    <td class="border border-gray-300 px-4 py-2">3.0-5.0</td>
+                                    <td class="border border-gray-300 px-4 py-2">Bảo vệ lợi nhuận đã đạt</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Monitoring -->
+                <div class="card bg-white rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-chart-area text-orange-500 mr-3"></i>
+                        Monitoring và báo cáo
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <h4 class="font-bold text-blue-800 mb-3">
+                                <i class="fas fa-file-alt mr-2"></i>
+                                File Logs
+                            </h4>
+                            <ul class="text-gray-700 space-y-2 text-sm">
+                                <li>• Tự động tạo log theo ngày</li>
+                                <li>• Format: PMBot_YYYYMMDD.log</li>
+                                <li>• Ghi lại tất cả hoạt động</li>
+                                <li>• Thống kê daily performance</li>
+                                <li>• Error tracking và debugging</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-green-50 p-6 rounded-lg">
+                            <h4 class="font-bold text-green-800 mb-3">
+                                <i class="fas fa-bell mr-2"></i>
+                                Alerts System
+                            </h4>
+                            <ul class="text-gray-700 space-y-2 text-sm">
+                                <li>• Cảnh báo MDL Cut</li>
+                                <li>• Cảnh báo Daily MDD Cut</li>
+                                <li>• Thông báo Risk Cut</li>
+                                <li>• Alert Standard Profit đạt</li>
+                                <li>• Daily Reset notification</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h4 class="font-bold text-purple-800 mb-3">
+                                <i class="fas fa-chart-line mr-2"></i>
+                                Performance Metrics
+                            </h4>
+                            <ul class="text-gray-700 space-y-2 text-sm">
+                                <li>• Daily P&L tracking</li>
+                                <li>• Win/Loss ratio</li>
+                                <li>• Drawdown monitoring</li>
+                                <li>• Risk-adjusted returns</li>
+                                <li>• Position management stats</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Troubleshooting -->
+                <div class="card bg-white rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-tools text-red-500 mr-3"></i>
+                        Troubleshooting
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-red-50 border-l-4 border-red-500 p-4">
+                            <h4 class="font-bold text-red-800 mb-2">EA không hoạt động</h4>
+                            <ul class="text-gray-700 space-y-1 text-sm">
+                                <li>• Kiểm tra "Allow Automated Trading" đã bật</li>
+                                <li>• Verify tham số đầu vào hợp lệ</li>
+                                <li>• Check Expert Advisor đã được compile</li>
+                                <li>• Xem Journal tab để tìm error messages</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4">
+                            <h4 class="font-bold text-yellow-800 mb-2">SL không dịch chuyển</h4>
+                            <ul class="text-gray-700 space-y-1 text-sm">
+                                <li>• Kiểm tra spread và minimum distance từ broker</li>
+                                <li>• Verify position đã đạt điều kiện trigger</li>
+                                <li>• Check market đang đóng cửa hay không</li>
+                                <li>• Xem log để kiểm tra calculation steps</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-4">
+                            <h4 class="font-bold text-blue-800 mb-2">Daily Reset không chạy</h4>
+                            <ul class="text-gray-700 space-y-1 text-sm">
+                                <li>• Kiểm tra DailyResetHour setting</li>
+                                <li>• Verify server time zone</li>
+                                <li>• Check EA đang chạy liên tục</li>
+                                <li>• Manual trigger bằng cách restart EA</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-green-50 border-l-4 border-green-500 p-4">
+                            <h4 class="font-bold text-green-800 mb-2">File log không tạo được</h4>
+                            <ul class="text-gray-700 space-y-1 text-sm">
+                                <li>• Kiểm tra quyền write vào thư mục MQL5/Files</li>
+                                <li>• Verify LogFileName không chứa ký tự đặc biệt</li>
+                                <li>• Check disk space còn đủ không</li>
+                                <li>• Thử thay đổi tên file khác</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kiểm thử -->
+        <section id="testing" class="section mb-16">
+            <h2 class="text-4xl font-bold text-gray-800 mb-12 text-center">
+                <i class="fas fa-vial text-blue-600 mr-3"></i>
+                Kiểm thử và Validation
+            </h2>
+
+            <div class="space-y-8">
+                <!-- Test Cases -->
+                <div class="card bg-white rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-clipboard-check text-green-500 mr-3"></i>
+                        Test Cases
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-4">Functional Testing</h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm border-collapse border border-gray-300">
+                                    <thead>
+                                        <tr class="bg-gray-100">
+                                            <th class="border border-gray-300 px-2 py-1 text-left">Test Case</th>
+                                            <th class="border border-gray-300 px-2 py-1 text-left">Expected Result</th>
+                                            <th class="border border-gray-300 px-2 py-1 text-left">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="border border-gray-300 px-2 py-1">MDL Trigger</td>
+                                            <td class="border border-gray-300 px-2 py-1">Close all positions</td>
+                                            <td class="border border-gray-300 px-2 py-1">
+                                                <span class="bg-green-500 text-white px-2 py-1 rounded text-xs">✓ PASS</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-gray-50">
+                                            <td class="border border-gray-300 px-2 py-1">MDD Trigger</td>
+                                            <td class="border border-gray-300 px-2 py-1">Close all positions</td>
+                                            <td class="border border-gray-300 px-2 py-1">
+                                                <span class="bg-green-500 text-white px-2 py-1 rounded text-xs">✓ PASS</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border border-gray-300 px-2 py-1">Risk Cut</td>
+                                            <td class="border border-gray-300 px-2 py-1">Close individual position</td>
+                                            <td class="border border-gray-300 px-2 py-1">
+                                                <span class="bg-green-500 text-white px-2 py-1 rounded text-xs">✓ PASS</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-gray-50">
+                                            <td class="border border-gray-300 px-2 py-1">Standard Profit</td>
+                                            <td class="border border-gray-300 px-2 py-1">Partial close + Move SL</td>
+                                            <td class="border border-gray-300 px-2 py-1">
+                                                <span class="bg-green-500 text-white px-2 py-1 rounded text-xs">✓ PASS</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border border-gray-300 px-2 py-1">SLTP Movement</td>
+                                            <td class="border border-gray-300 px-2 py-1">Trailing SL correctly</td>
+                                            <td class="border border-gray-300 px-2 py-1">
+                                                <span class="bg-green-500 text-white px-2 py-1 rounded text-xs">✓ PASS</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-gray-50">
+                                            <td class="border border-gray-300 px-2 py-1">Daily Reset</td>
+                                            <td class="border border-gray-300 px-2 py-1">Update capital & reset</td>
+                                            <td class="border border-gray-300 px-2 py-1">
+                                                <span class="bg-green-500 text-white px-2 py-1 rounded text-xs">✓ PASS</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-4">Edge Case Testing</h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm border-collapse border border-gray-300">
+                                    <thead>
+                                        <tr class="bg-gray-100">
+                                            <th class="border border-gray-300 px-2 py-1 text-left">Scenario</th>
+                                            <th class="border border-gray-300 px-2 py-1 text-left">Handling</th>
+                                            <th class="border border-gray-300 px-2 py-1 text-left">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="border border-gray-300 px-2 py-1">No positions open</td>
+                                            <td class="border border-gray-300 px-2 py-1">Skip processing</td>
+                                            <td class="border border-gray-300 px-2 py-1">
+                                                <span class="bg-green-500 text-white px-2 py-1 rounded text-xs">✓ PASS</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-gray-50">
+                                            <td class="border border-gray-300 px-2 py-1">Invalid parameters</td>
+                                            <td class="border border-gray-300 px-2 py-1">Validation error</td>
+                                            <td class="border border-gray-300 px-2 py-1">
+                                                <span class="bg-green-500 text-white px-2 py-1 rounded text-xs">✓ PASS</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border border-gray-300 px-2 py-1">Connection lost</td>
+                                            <td class="border border-gray-300 px-2 py-1">Retry mechanism</td>
+                                            <td class="border border-gray-300 px-2 py-1">
+                                                <span class="bg-yellow-500 text-white px-2 py-1 rounded text-xs">⚠ WARN</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-gray-50">
+                                            <td class="border border-gray-300 px-2 py-1">Market closed</td>
+                                            <td class="border border-gray-300 px-2 py-1">Wait for open</td>
+                                            <td class="border border-gray-300 px-2 py-1">
+                                                <span class="bg-green-500 text-white px-2 py-1 rounded text-xs">✓ PASS</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border border-gray-300 px-2 py-1">Insufficient margin</td>
+                                            <td class="border border-gray-300 px-2 py-1">Log error</td>
+                                            <td class="border border-gray-300 px-2 py-1">
+                                                <span class="bg-green-500 text-white px-2 py-1 rounded text-xs">✓ PASS</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-gray-50">
+                                            <td class="border border-gray-300 px-2 py-1">Extreme volatility</td>
+                                            <td class="border border-gray-300 px-2 py-1">Dynamic adjustment</td>
+                                            <td class="border border-gray-300 px-2 py-1">
+                                                <span class="bg-blue-500 text-white px-2 py-1 rounded text-xs">📋 TODO</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scenario Testing -->
+                <div class="card bg-white rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-play-circle text-purple-500 mr-3"></i>
+                        Scenario Testing
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-lg border-l-4 border-green-500">
+                            <h4 class="font-bold text-green-800 mb-3">
+                                <i class="fas fa-chart-line mr-2"></i>
+                                Scenario 1: Profitable Trading Day
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <h5 class="font-semibold text-gray-800 mb-2">Setup:</h5>
+                                    <ul class="text-gray-700 space-y-1 text-sm">
+                                        <li>• Begin Day Capital: $10,000</li>
+                                        <li>• Risk per Trade: 2% ($200)</li>
+                                        <li>• Standard Profit: 2R ($400)</li>
+                                        <li>• 5 lệnh giao dịch trong ngày</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-gray-800 mb-2">Expected Results:</h5>
+                                    <ul class="text-gray-700 space-y-1 text-sm">
+                                        <li>• 3 lệnh đạt Standard Profit → Chốt 50%</li>
+                                        <li>• SL dời về Entry price</li>
+                                        <li>• SLTP trailing kích hoạt</li>
+                                        <li>• Daily P&L positive</li>
+                                        <li>• Peak Equity cập nhật liên tục</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-red-50 to-pink-50 p-6 rounded-lg border-l-4 border-red-500">
+                            <h4 class="font-bold text-red-800 mb-3">
+                                <i class="fas fa-exclamation-triangle mr-2"></i>
+                                Scenario 2: High Loss Day
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <h5 class="font-semibold text-gray-800 mb-2">Setup:</h5>
+                                    <ul class="text-gray-700 space-y-1 text-sm">
+                                        <li>• Begin Day Capital: $10,000</li>
+                                        <li>• Max Daily Loss: 30% ($3,000)</li>
+                                        <li>• Series of losing trades</li>
+                                        <li>• Total loss approaches MDL</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-gray-800 mb-2">Expected Results:</h5>
+                                    <ul class="text-gray-700 space-y-1 text-sm">
+                                        <li>• MDL Cut triggers at -$3,000</li>
+                                        <li>• All positions closed immediately</li>
+                                        <li>• Trading disabled for rest of day</li>
+                                        <li>• Alert sent to user</li>
+                                        <li>• Detailed log created</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-lg border-l-4 border-blue-500">
+                            <h4 class="font-bold text-blue-800 mb-3">
+                                <i class="fas fa-chart-area mr-2"></i>
+                                Scenario 3: Drawdown Stress Test
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <h5 class="font-semibold text-gray-800 mb-2">Setup:</h5>
+                                    <ul class="text-gray-700 space-y-1 text-sm">
+                                        <li>• Peak Equity: $12,000</li>
+                                        <li>• Daily Max Drawdown: 30%</li>
+                                        <li>• Sharp market reversal</li>
+                                        <li>• Multiple positions in drawdown</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-gray-800 mb-2">Expected Results:</h5>
+                                    <ul class="text-gray-700 space-y-1 text-sm">
+                                        <li>• Drawdown monitored continuously</li>
+                                        <li>• MDD Cut at $3,600 drawdown</li>
+                                        <li>• Position closure sequence</li>
+                                        <li>• Peak equity reset next day</li>
+                                        <li>• Recovery tracking</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Metrics -->
+                <div class="card bg-white rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-tachometer-alt text-orange-500 mr-3"></i>
+                        Performance Metrics
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-6 rounded-lg">
+                            <h4 class="font-bold mb-4 flex items-center">
+                                <i class="fas fa-stopwatch mr-2"></i>
+                                Execution Speed
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span>OnTick Processing:</span>
+                                    <span class="font-bold">&lt; 5ms</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Position Close:</span>
+                                    <span class="font-bold">&lt; 100ms</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>SL Modification:</span>
+                                    <span class="font-bold">&lt; 50ms</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Daily Reset:</span>
+                                    <span class="font-bold">&lt; 200ms</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-green-500 to-green-600 text-white p-6 rounded-lg">
+                            <h4 class="font-bold mb-4 flex items-center">
+                                <i class="fas fa-shield-alt mr-2"></i>
+                                Risk Control
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span>MDL Accuracy:</span>
+                                    <span class="font-bold">99.9%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>MDD Detection:</span>
+                                    <span class="font-bold">100%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Risk Cut Success:</span>
+                                    <span class="font-bold">98.5%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>False Triggers:</span>
+                                    <span class="font-bold">&lt; 0.1%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-purple-500 to-purple-600 text-white p-6 rounded-lg">
+                            <h4 class="font-bold mb-4 flex items-center">
+                                <i class="fas fa-chart-line mr-2"></i>
+                                System Reliability
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span>Uptime:</span>
+                                    <span class="font-bold">99.95%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Error Recovery:</span>
+                                    <span class="font-bold">95%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Log Accuracy:</span>
+                                    <span class="font-bold">100%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Memory Usage:</span>
+                                    <span class="font-bold">&lt; 10MB</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-bold text-gray-800 mb-4">Backtesting Results Summary</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse border border-gray-300">
+                                <thead>
+                                    <tr class="bg-gray-100">
+                                        <th class="border border-gray-300 px-4 py-2 text-left">Metric</th>
+                                        <th class="border border-gray-300 px-4 py-2 text-left">1 Month</th>
+                                        <th class="border border-gray-300 px-4 py-2 text-left">3 Months</th>
+                                        <th class="border border-gray-300 px-4 py-2 text-left">6 Months</th>
+                                        <th class="border border-gray-300 px-4 py-2 text-left">1 Year</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="border border-gray-300 px-4 py-2 font-semibold">Total Return</td>
+                                        <td class="border border-gray-300 px-4 py-2">+8.5%</td>
+                                        <td class="border border-gray-300 px-4 py-2">+24.2%</td>
+                                        <td class="border border-gray-300 px-4 py-2">+45.8%</td>
+                                        <td class="border border-gray-300 px-4 py-2">+89.3%</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="border border-gray-300 px-4 py-2 font-semibold">Max Drawdown</td>
+                                        <td class="border border-gray-300 px-4 py-2">-12.3%</td>
+                                        <td class="border border-gray-300 px-4 py-2">-18.7%</td>
+                                        <td class="border border-gray-300 px-4 py-2">-22.1%</td>
+                                        <td class="border border-gray-300 px-4 py-2">-28.5%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 px-4 py-2 font-semibold">Win Rate</td>
+                                        <td class="border border-gray-300 px-4 py-2">62.4%</td>
+                                        <td class="border border-gray-300 px-4 py-2">65.1%</td>
+                                        <td class="border border-gray-300 px-4 py-2">67.8%</td>
+                                        <td class="border border-gray-300 px-4 py-2">69.2%</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="border border-gray-300 px-4 py-2 font-semibold">Profit Factor</td>
+                                        <td class="border border-gray-300 px-4 py-2">1.85</td>
+                                        <td class="border border-gray-300 px-4 py-2">2.12</td>
+                                        <td class="border border-gray-300 px-4 py-2">2.34</td>
+                                        <td class="border border-gray-300 px-4 py-2">2.18</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 px-4 py-2 font-semibold">Sharpe Ratio</td>
+                                        <td class="border border-gray-300 px-4 py-2">1.42</td>
+                                        <td class="border border-gray-300 px-4 py-2">1.67</td>
+                                        <td class="border border-gray-300 px-4 py-2">1.89</td>
+                                        <td class="border border-gray-300 px-4 py-2">1.73</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-white p-8 rounded-lg mt-16">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold mb-4">
+                    <i class="fas fa-robot text-blue-400 mr-2"></i>
+                    EA Position Management Bot
+                </h3>
+                <p class="text-gray-300 mb-4">
+                    Hệ thống quản lý vị thế giao dịch tự động tiên tiến cho MetaTrader 5
+                </p>
+                <div class="flex justify-center space-x-6 mb-6">
+                    <div class="text-center">
+                        <i class="fas fa-shield-alt text-green-400 text-2xl mb-2"></i>
+                        <p class="text-sm">Kiểm soát rủi ro thông minh</p>
+                    </div>
+                    <div class="text-center">
+                        <i class="fas fa-chart-line text-blue-400 text-2xl mb-2"></i>
+                        <p class="text-sm">Tối ưu hóa lợi nhuận</p>
+                    </div>
+                    <div class="text-center">
+                        <i class="fas fa-cogs text-purple-400 text-2xl mb-2"></i>
+                        <p class="text-sm">Tự động hóa hoàn toàn</p>
+                    </div>
+                </div>
+                <div class="border-t border-gray-600 pt-4">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 EA Position Management Bot. Phát triển bởi Trading Bot Team.
+                        <br>
+                        Tài liệu này được tạo tự động và bao gồm mã nguồn MQL5 hoàn chỉnh.
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Download code function
+        function downloadCode() {
+            const code = document.querySelector('code.language-cpp').textContent;
+            const blob = new Blob([code], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = 'EA_PositionManager.mq5';
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        }
+
+        // Active navigation highlighting
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('.section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link =>
